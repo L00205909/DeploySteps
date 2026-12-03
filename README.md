@@ -86,4 +86,8 @@ docker compose logs
 docker compose down
 ```
 
-Demo Verification
+## A Note on Monitoring Limitations
+
+I just realised that there is one important limitation in the current monitoring setup. Since Prometheus and Grafana are running on the same EC2 instance as the application, they also become unavailable if the entire instance goes down. This means Grafana cannot send a Slack notification about the EC2 instance failure because the alerting service itself is no longer running.
+
+A possible future improvement would be to use AWS CloudWatch and Amazon SNS to monitor the EC2 instance independently and send notifications even when the instance is unavailable.
